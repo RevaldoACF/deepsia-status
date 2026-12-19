@@ -34,5 +34,23 @@
     "timeMonth": 312,
     "timeYear": 312,
     "dailyMinutesDown": {}
+  },
+  {
+    "name": "Console",
+    "url": "https://console.deepsia.my.id",
+    "icon": "https://icons.duckduckgo.com/ip3/console.deepsia.my.id.ico",
+    "slug": "console",
+    "status": "up",
+    "uptime": "100.00%",
+    "uptimeDay": "100.00%",
+    "uptimeWeek": "100.00%",
+    "uptimeMonth": "100.00%",
+    "uptimeYear": "100.00%",
+    "time": 1581,
+    "timeDay": 1581,
+    "timeWeek": 1581,
+    "timeMonth": 1581,
+    "timeYear": 1581,
+    "dailyMinutesDown": {}
   }
 ]

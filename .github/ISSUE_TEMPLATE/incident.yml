@@ -1,0 +1,35 @@
+name: Incident Report
+description: Report a manual service incident on the Deepsia status page.
+title: "Incident: "
+labels: ["incident"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Upptime opens and closes outage issues automatically.
+        Use this form only for manual incidents or degraded performance notices.
+  - type: input
+    id: affected
+    attributes:
+      label: Affected services (comma-separated slugs)
+      description: Use `api`, `chat`, `console`, or `all`.
+      placeholder: api
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Summary
+      description: Short public description of impact and mitigation.
+      placeholder: Investigating elevated latency on API responses.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        Optional metadata comments supported in the issue body:
+        ```html
+        <!-- affected: api -->
+        <!-- start: 2026-12-20T01:00:00Z -->
+        <!-- end: 2026-12-20T01:45:00Z -->
+        ```

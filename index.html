@@ -4,10 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0d11" media="(prefers-color-scheme: dark)" />
     <meta
       name="description"
       content="Real-time operational status and uptime for Deepsia services."
     />
+    <meta property="og:title" content="Status / Deepsia" />
+    <meta
+      property="og:description"
+      content="Real-time operational status and uptime for Deepsia services."
+    />
+    <meta property="og:type" content="website" />
     <title>Status / Deepsia</title>
     <link rel="icon" type="image/svg+xml" href="./assets/deepsia-mark.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,11 +25,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./assets/styles.css" />
-    <script
-      src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"
-      defer
-    ></script>
-    <script src="./assets/app.js" defer></script>
+    <script type="module" src="./assets/js/main.js"></script>
   </head>
   <body>
     <a href="#main-heading" class="skip-link visually-hidden"
@@ -63,21 +67,64 @@
       </header>
 
       <main>
+        <noscript>
+          <div class="noscript-banner">
+            JavaScript is required to load live service status. Visit
+            <a href="https://github.com/RevaldoACF/deepsia-status">GitHub</a>
+            for raw uptime logs.
+          </div>
+        </noscript>
+
         <section
           class="overview-card anim-item"
           data-state="loading"
           aria-live="polite"
         >
-          <div class="overview-top">
-            <span class="status-indicator" aria-hidden="true">
-              <span class="status-dot"></span>
-            </span>
-            <h1 id="main-heading" tabindex="-1" class="overview-title">
-              Checking system status…
-            </h1>
+          <div class="overview-row">
+            <div class="overview-top">
+              <span class="status-indicator" aria-hidden="true">
+                <span class="status-dot"></span>
+              </span>
+              <h1 id="main-heading" tabindex="-1" class="overview-title">
+                Checking system status…
+              </h1>
+            </div>
+            <button
+              type="button"
+              id="refresh-btn"
+              class="refresh-btn"
+              aria-label="Refresh status"
+              title="Refresh status"
+            >
+              <svg
+                class="refresh-icon"
+                viewBox="0 0 16 16"
+                width="14"
+                height="14"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.5 8a5.5 5.5 0 1 1-1.61-3.89L13.5 5.7"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M13.5 2.5v3.2h-3.2"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Refresh</span>
+            </button>
           </div>
           <p class="overview-meta">
             <span id="last-updated">Syncing latest telemetry</span>
+            <span id="stale-badge" class="stale-badge" hidden>Data may be stale</span>
           </p>
         </section>
 
@@ -136,77 +183,7 @@
                 </button>
               </div>
             </div>
-            <ul id="services-list" class="services-list">
-            <li class="service-row" data-slug="api">
-              <div class="service-head">
-                <div class="service-info">
-                  <span class="service-name">API</span>
-                  <a
-                    href="https://api.deepsia.my.id/health"
-                    class="service-host"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >api.deepsia.my.id</a
-                  >
-                </div>
-                <div class="service-metrics">
-                  <span class="metric-latency" data-latency>—</span>
-                  <span class="status-pill" data-state="loading">
-                    <span class="pill-icon" aria-hidden="true"></span>
-                    <span class="pill-text">Checking</span>
-                  </span>
-                </div>
-              </div>
-              <div class="uptime-track">
-                <div
-                  class="uptime-bars"
-                  data-bars
-                  role="list"
-                  aria-label="API 60-day uptime history"
-                ></div>
-                <div class="uptime-legend">
-                  <span>60 days ago</span>
-                  <span class="metric-uptime" data-uptime>—</span>
-                  <span>Today</span>
-                </div>
-              </div>
-            </li>
-
-            <li class="service-row" data-slug="chat">
-              <div class="service-head">
-                <div class="service-info">
-                  <span class="service-name">Benthos</span>
-                  <a
-                    href="https://chat.deepsia.my.id"
-                    class="service-host"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >chat.deepsia.my.id</a
-                  >
-                </div>
-                <div class="service-metrics">
-                  <span class="metric-latency" data-latency>—</span>
-                  <span class="status-pill" data-state="loading">
-                    <span class="pill-icon" aria-hidden="true"></span>
-                    <span class="pill-text">Checking</span>
-                  </span>
-                </div>
-              </div>
-              <div class="uptime-track">
-                <div
-                  class="uptime-bars"
-                  data-bars
-                  role="list"
-                  aria-label="Benthos 60-day uptime history"
-                ></div>
-                <div class="uptime-legend">
-                  <span>60 days ago</span>
-                  <span class="metric-uptime" data-uptime>—</span>
-                  <span>Today</span>
-                </div>
-              </div>
-            </li>
-          </ul>
+            <ul id="services-list" class="services-list"></ul>
           </div>
         </section>
 
@@ -229,7 +206,13 @@
       </footer>
     </div>
 
-    <div id="bar-popover" class="bar-popover" role="tooltip" hidden>
+    <div
+      id="bar-popover"
+      class="bar-popover"
+      data-placement="bottom"
+      role="tooltip"
+      hidden
+    >
       <div class="popover-arrow" aria-hidden="true"></div>
       <div class="popover-date" id="popover-date"></div>
       <div class="popover-status-box" id="popover-status-box">

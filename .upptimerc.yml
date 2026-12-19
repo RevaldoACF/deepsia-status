@@ -16,6 +16,13 @@ sites:
     expectedStatusCodes:
       - 200
     maxResponseTime: 5000
+  - name: Console
+    slug: console
+    url: https://console.deepsia.my.id
+    method: GET
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 5000
 
 assignees:
   - RevaldoACF
@@ -23,4 +30,4 @@ assignees:
 workflowSchedule:
   uptime: "*/5 * * * *"
   responseTime: "0 0 * * *"
-  summary: "0 0 * * *"
+  summary: "0 * * * *"

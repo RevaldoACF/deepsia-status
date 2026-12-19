@@ -1,0 +1,49 @@
+name: Scheduled Maintenance
+description: Announce planned maintenance on the Deepsia status page.
+title: "Maintenance: "
+labels: ["maintenance"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Opening this issue marks the selected services as **Maintenance** on `status.deepsia.my.id`.
+        Close the issue once maintenance is complete.
+  - type: input
+    id: affected
+    attributes:
+      label: Affected services (comma-separated slugs)
+      description: Use `api`, `chat`, `console`, or `all`.
+      placeholder: api, console
+    validations:
+      required: true
+  - type: input
+    id: start
+    attributes:
+      label: Start time (ISO-8601 UTC)
+      placeholder: "2026-12-20T01:00:00Z"
+    validations:
+      required: false
+  - type: input
+    id: end
+    attributes:
+      label: End time (ISO-8601 UTC)
+      placeholder: "2026-12-20T02:00:00Z"
+    validations:
+      required: false
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Public message shown on the status page.
+      placeholder: Upgrading database instance with brief downtime expected.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        After submitting, you can optionally wrap metadata at the top of the issue body:
+        ```html
+        <!-- affected: api, console -->
+        <!-- start: 2026-12-20T01:00:00Z -->
+        <!-- end: 2026-12-20T02:00:00Z -->
+        ```
